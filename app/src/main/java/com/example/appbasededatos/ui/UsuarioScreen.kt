@@ -142,7 +142,14 @@ fun UsuarioScreen(viewModel: UsuarioViewModel) {
                         onValueChange = { sqlQuery = it },
                         modifier = Modifier.fillMaxWidth(),
                         placeholder = { Text("Ej: CREATE TABLE productos...") },
-                        textStyle = MaterialTheme.typography.bodySmall
+                        textStyle = MaterialTheme.typography.bodySmall,
+                        trailingIcon = {
+                            if (sqlQuery.isNotBlank()) {
+                                IconButton(onClick = { sqlQuery = "" }) {
+                                    Icon(Icons.Default.Delete, contentDescription = "Limpiar", tint = Color.Gray)
+                                }
+                            }
+                        }
                     )
                     
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -210,7 +217,10 @@ fun UsuarioScreen(viewModel: UsuarioViewModel) {
                                             }
                                         },
                                         onLongClick = { 
-                                            if (!headers.contains("name") || headers.size > 1) {
+                                            if (headers.contains("name") && headers.size == 1) {
+                                                // Si mantenemos en la lista de tablas, vemos el esquema
+                                                viewModel.verEsquema(row[0])
+                                            } else {
                                                 sqlQuery = "-- DELETE FROM $lastTable WHERE ${headers[0]} = '${row[0]}';" 
                                             }
                                         }

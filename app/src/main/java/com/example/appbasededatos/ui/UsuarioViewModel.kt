@@ -171,6 +171,10 @@ class UsuarioViewModel(application: Application) : AndroidViewModel(application)
         ejecutarSQL("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'android_%' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'room_%'")
     }
 
+    fun verEsquema(tabla: String) {
+        ejecutarSQL("PRAGMA table_info($tabla)")
+    }
+
     fun clearSqlMessage() {
         _sqlResultMessage.value = null
     }
